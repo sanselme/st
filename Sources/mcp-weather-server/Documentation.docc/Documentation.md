@@ -34,7 +34,7 @@ call is retried and recorded in the Workflow's history.
 ## Installation
 
 ```bash
-git clone <https://github.com/sanselme/st.git>
+git clone https://github.com/sanselme/st.git
 cd st
 swift build
 ```
