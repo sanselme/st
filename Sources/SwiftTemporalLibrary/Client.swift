@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0
 // Copyright (c) 2026 Schubert Anselme <schubert@anselm.es>
 
+public import Temporal
 import Logging
-import Temporal
 
 public extension TemporalClient {
   static func withClient<Result: Sendable>(

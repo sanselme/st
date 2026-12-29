@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0
 // Copyright (c) 2026 Schubert Anselme <schubert@anselm.es>
 
-import Logging
-import Temporal
+public import Logging
+public import Temporal
 
 public extension TemporalWorker {
   static func withWorker(
