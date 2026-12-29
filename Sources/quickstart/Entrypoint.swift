@@ -21,20 +21,10 @@ struct EntryPoint: AsyncParsableCommand {
     LoggingSystem.bootstrap(StreamLogHandler.standardError)
     let logger = Logger(label: Self.configuration.commandName!)
 
-    var configuration = TemporalWorker.Configuration(
-      namespace: "default",
-      taskQueue: queue,
-      instrumentation: .init(serverHostname: opts.address),
-    )
-    configuration.workerHeartbeatInterval = .seconds(60)
-
-    let worker = try TemporalWorker(
-      configuration: configuration,
-      transport: .http2NIOPosix(
-        target: .dns(host: opts.address, port: opts.port),
-        transportSecurity: .plaintext,
-      ),
-      activityContainers: GreetingActivities(),
+    let worker = try TemporalWorker.withWorker(
+      at: opts,
+      on: queue,
+      activityContainer: GreetingActivities(),
       workflows: [GreetingWorkflow.self],
     )
 
@@ -46,13 +36,7 @@ struct EntryPoint: AsyncParsableCommand {
           do { try await worker.run() } catch is CancellationError {}
         }
 
-        let result = try await TemporalClient.connect(
-          transport: .http2NIOPosix(
-            target: .dns(host: opts.address, port: opts.port),
-            transportSecurity: .plaintext,
-          ),
-          configuration: .init(instrumentation: .init(serverHostname: opts.address)),
-        ) { client in
+        let result = try await TemporalClient.withClient(at: opts) { client in
           logger.info("Executing workflow")
           return try await client.executeWorkflow(
             type: GreetingWorkflow.self,
