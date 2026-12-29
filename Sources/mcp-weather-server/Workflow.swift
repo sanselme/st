@@ -26,6 +26,7 @@ struct GetAlers {
       return "Unable to fetch alerts or no alerts found."
     }
 
+    guard !features.isEmpty else { return "No active alerts for this state." }
     return features.map { formatAlert(feature: $0) }.joined(separator: "\n---\n")
   }
 }
