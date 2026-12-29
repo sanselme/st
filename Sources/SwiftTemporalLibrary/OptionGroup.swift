@@ -4,7 +4,7 @@
 import ArgumentParser
 
 public struct ServerOptions: ParsableArguments {
-  @Option(name: .long, help: "The host or IP address to bind the server to")
+  @Option(name: .long, help: "The host or IP address of the Temporal server to connect to")
   public var address = "127.0.0.1"
 
   @Option(name: .long, help: "The port to bind the server to")
