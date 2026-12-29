@@ -22,7 +22,8 @@ var targets: [Target] = [
       .product(name: "Logging", package: "swift-log"),
       .product(name: "ServiceLifecycle", package: "swift-service-lifecycle"),
       .product(name: "Temporal", package: "swift-temporal-sdk"),
-    ],
+],
+    swiftSettings: settings,
   ),
 ]
 
