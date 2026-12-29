@@ -7,7 +7,7 @@ public struct ServerOptions: ParsableArguments {
   @Option(name: .long, help: "The host or IP address of the Temporal server to connect to")
   public var address = "127.0.0.1"
 
-  @Option(name: .long, help: "The port to bind the server to")
+  @Option(name: .long, help: "The port of the Temporal server to connect to")
   public var port = 7233
 
   /// Creates options populated with their default values.
