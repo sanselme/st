@@ -1,5 +1,5 @@
 {
-  "originHash" : "8c4562c40cd43ff1090ae0a2ef07142be14f4da7def1c78aff3777e9a426c5af",
+  "originHash" : "a1bbf3f893a0736eea59ad2a1ea77d3e59d56566363ba47da1a033f68adc976a",
   "pins" : [
     {
       "identity" : "grpc-swift-2",
@@ -143,6 +143,15 @@
       "state" : {
         "revision" : "622ede3abceeb0e842ff67f711a945042e6b911f",
         "version" : "1.9.0"
+      }
+    },
+    {
+      "identity" : "swift-litellm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/intelc/swift-litellm.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "d506c46497c9539f4c5b0abfe0addc52b38be779"
       }
     },
     {

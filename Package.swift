@@ -12,6 +12,12 @@ let settings: [SwiftSetting] = [
 
 var targets: [Target] = [
   executable(name: "quickstart"),
+  executable(
+    name: "litellm-hello-world",
+    dependencies: [
+      .product(name: "LiteLLM", package: "swift-litellm")
+    ],
+  ),
 
   // MARK: - Library
 
@@ -37,6 +43,7 @@ let package = Package(
     .package(url: "https://github.com/apple/swift-log.git", from: "1.17.2"),
     .package(url: "https://github.com/apple/swift-temporal-sdk.git", from: "1.5.0"),
     .package(url: "https://github.com/swift-server/swift-service-lifecycle.git", from: "2.13.0"),
+    .package(url: "https://github.com/intelc/swift-litellm.git", branch: "main"),
   ],
   targets: targets,
   swiftLanguageModes: [.v6],
