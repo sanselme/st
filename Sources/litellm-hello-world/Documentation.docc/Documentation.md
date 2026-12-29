@@ -29,7 +29,7 @@ LiteLLM supports.
 ## Installation
 
 ```bash
-git clone <https://github.com/sanselme/st.git>
+git clone https://github.com/sanselme/st.git
 cd st
 swift build
 ```
