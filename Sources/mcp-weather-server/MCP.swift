@@ -68,8 +68,10 @@ struct WeatherMCP: AsyncParsableCommand {
           let content = try await getAlerts(client: client, taskQueue: queue, state: state)
           return .init(content: [.text(text: content, annotations: nil, _meta: nil)])
         case "forecast":
-          guard let latitude = params.arguments?["latitude"]?.doubleValue,
-            let longitude = params.arguments?["longitude"]?.doubleValue
+          guard let latitudeValue = params.arguments?["latitude"],
+            let longitudeValue = params.arguments?["longitude"],
+            let latitude = Double(latitudeValue),
+            let longitude = Double(longitudeValue)
           else {
             throw MCPError.invalidParams("Missing or invalid 'latitude'/'longitude' arguments")
           }
