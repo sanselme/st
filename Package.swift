@@ -47,7 +47,7 @@ func executable(
   name: String,
   dependencies: [Target.Dependency] = [],
 ) -> Target {
-  // Strict memory safety is off here: the Temporal `@Workflow` macro expands each stored
+  // Strict memory safety is enabled here: the Temporal `@Workflow` macro expands each stored
   // property of the workflow struct into `nonisolated(unsafe)` storage that triggers
   // "Expression uses unsafe constructs" errors in generated code we cannot annotate.
   // Workflows without stored properties (e.g. quickstart) are unaffected. Re-enable once
