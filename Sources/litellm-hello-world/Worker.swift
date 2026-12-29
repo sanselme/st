@@ -3,6 +3,7 @@
 
 import ArgumentParser
 import LiteLLM
+import Logging
 import SwiftTemporalLibrary
 import Temporal
 
@@ -27,26 +28,13 @@ struct Worker: AsyncParsableCommand {
       retryPolicy: .init(maxRetries: 0),
     ) { _, _ in apiKey }
 
-    var configuration = TemporalWorker.Configuration(
-      namespace: "default",
-      taskQueue: queue,
-      instrumentation: .init(serverHostname: opts.address),
-    )
-    configuration.workerHeartbeatInterval = .seconds(60)
-
-    let worker = try TemporalWorker(
-      configuration: configuration,
-      transport: .http2NIOPosix(
-        target: .dns(host: opts.address, port: opts.port),
-        transportSecurity: .plaintext,
-      ),
-      activityContainers: LiteLLMActivities(client: client),
-      workflows: [HelloWorldWorkflow.self],
-    )
-
-    try await withLogger(logger) { logger in
-      logger.info("Running worker")
-      do { try await worker.run() } catch is CancellationError {}
-    }
+    try await TemporalWorker
+      .runWorker(
+        at: opts,
+        on: queue,
+        activityContainer: LiteLLMActivities(client: client),
+        workflows: [HelloWorldWorkflow.self],
+        logger: logger,
+      )
   }
 }

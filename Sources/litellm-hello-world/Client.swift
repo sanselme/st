@@ -3,6 +3,7 @@
 
 import ArgumentParser
 import LiteLLM
+import Logging
 import SwiftTemporalLibrary
 import Temporal
 
@@ -17,20 +18,13 @@ struct Client: AsyncParsableCommand {
     let logger = Logger(label: Self.configuration.commandName!)
 
     let model = gemini.model ?? GeminiOptions.defaultModel
-    let result = try await withLogger(logger) { _ in
-      try await TemporalClient.connect(
-        transport: .http2NIOPosix(
-          target: .dns(host: opts.address, port: opts.port),
-          transportSecurity: .plaintext,
-        ),
-        configuration: .init(instrumentation: .init(serverHostname: opts.address)),
-      ) { client in
-        try await client.executeWorkflow(
-          type: HelloWorldWorkflow.self,
-          options: .init(id: UUID().uuidString, taskQueue: queue),
-          input: .init(model: model, message: "Tell me about recursion in programing."),
-        )
-      }
+    let result = try await TemporalClient.withClient(at: opts) { client in
+      logger.info("Executing workflow")
+      return try await client.executeWorkflow(
+        type: HelloWorldWorkflow.self,
+        options: .init(id: UUID().uuidString, taskQueue: queue),
+        input: .init(model: model, message: "Tell me about recursion in programing."),
+      )
     }
 
     print("Result: \(result)")
