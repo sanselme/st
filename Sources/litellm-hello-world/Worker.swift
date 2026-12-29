@@ -28,13 +28,12 @@ struct Worker: AsyncParsableCommand {
       retryPolicy: .init(maxRetries: 0),
     ) { _, _ in apiKey }
 
-    try await TemporalWorker
-      .runWorker(
-        at: opts,
-        on: queue,
-        activityContainer: LiteLLMActivities(client: client),
-        workflows: [HelloWorldWorkflow.self],
-        logger: logger,
-      )
+    try await TemporalWorker.runWorker(
+      at: opts,
+      on: queue,
+      activityContainer: LiteLLMActivities(client: client),
+      workflows: [HelloWorldWorkflow.self],
+      logger: logger,
+    )
   }
 }
