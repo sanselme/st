@@ -1,5 +1,5 @@
 {
-  "originHash" : "c13209002b793d2e024d607ec5919702725a602d4509dce898fca1af6c2ce8d6",
+  "originHash" : "8c4562c40cd43ff1090ae0a2ef07142be14f4da7def1c78aff3777e9a426c5af",
   "pins" : [
     {
       "identity" : "grpc-swift-2",
