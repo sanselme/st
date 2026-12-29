@@ -18,6 +18,14 @@ var targets: [Target] = [
       .product(name: "LiteLLM", package: "swift-litellm")
     ],
   ),
+  executable(
+    name: "mcp-weather-server",
+    dependencies: [
+      .product(name: "AsyncHTTPClient", package: "async-http-client"),
+      .product(name: "MCP", package: "swift-sdk"),
+      .product(name: "SwiftAISDK", package: "swift-ai-sdk"),
+    ],
+  ),
 
   // MARK: - Library
 
@@ -26,7 +34,6 @@ var targets: [Target] = [
     dependencies: [
       .product(name: "ArgumentParser", package: "swift-argument-parser"),
       .product(name: "Logging", package: "swift-log"),
-      .product(name: "ServiceLifecycle", package: "swift-service-lifecycle"),
       .product(name: "Temporal", package: "swift-temporal-sdk"),
     ],
     swiftSettings: settings,
@@ -42,8 +49,10 @@ let package = Package(
     .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.8.2"),
     .package(url: "https://github.com/apple/swift-log.git", from: "1.17.2"),
     .package(url: "https://github.com/apple/swift-temporal-sdk.git", from: "1.5.0"),
-    .package(url: "https://github.com/swift-server/swift-service-lifecycle.git", from: "2.13.0"),
+    .package(url: "https://github.com/swift-server/async-http-client.git", from: "1.37.0"),
+    .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.12.1"),
     .package(url: "https://github.com/intelc/swift-litellm.git", branch: "main"),
+    .package(url: "https://github.com/teunlao/swift-ai-sdk.git", from: "0.20.0"),
   ],
   targets: targets,
   swiftLanguageModes: [.v6],
