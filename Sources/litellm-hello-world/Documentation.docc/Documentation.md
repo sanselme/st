@@ -79,14 +79,14 @@ change.
 
 ### Workflow and Activity
 
-``HelloWorldWorkflow`` runs one Activity with a 30-second start-to-close timeout. The Activity input
-is a `LiteLLMRequest`, which carries the model and messages plus optional `temperature`, `maxTokens`
-and `responseFormat` settings.
+``HelloWorldWorkflow`` runs one Activity with a 30-second schedule-to-close timeout, including
+queueing and all retry attempts. The Activity input is a `LiteLLMRequest`, which carries the model
+and messages plus optional `temperature`, `maxTokens` and `responseFormat` settings.
 
 ```swift
 let response = try await context.executeActivity(
   LiteLLMActivities.Activities.Create.self,
-  options: .init(startToCloseTimeout: .seconds(30)),
+  options: .init(scheduleToCloseTimeout: .seconds(30)),
   input: .init(model: input.model, messages: messages),
 )
 ```
