@@ -32,7 +32,7 @@ struct EntryPoint: AsyncParsableCommand {
       configuration: configuration,
       transport: .http2NIOPosix(
         target: .dns(host: opts.address, port: opts.port),
-        transportSecurity: .plaintext
+        transportSecurity: .plaintext,
       ),
       activityContainers: GreetingActivities(),
       workflows: [GreetingWorkflow.self],
@@ -49,7 +49,7 @@ struct EntryPoint: AsyncParsableCommand {
         let result = try await TemporalClient.connect(
           transport: .http2NIOPosix(
             target: .dns(host: opts.address, port: opts.port),
-            transportSecurity: .plaintext
+            transportSecurity: .plaintext,
           ),
           configuration: .init(instrumentation: .init(serverHostname: opts.address)),
         ) { client in
