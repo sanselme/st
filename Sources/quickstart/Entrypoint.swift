@@ -30,25 +30,30 @@ struct EntryPoint: AsyncParsableCommand {
 
     // Runs a worker and a client until the workflow completes, then shuts both down.
     try await withLogger(logger) { logger in
-      try await withThrowingTaskGroup { group in
+      try await withThrowingTaskGroup(of: String?.self) { group in
         group.addTask {
           logger.info("Running worker")
           do { try await worker.run() } catch is CancellationError {}
+          return nil
         }
 
-        let result = try await TemporalClient.withClient(at: opts) { client in
-          logger.info("Executing workflow")
-          return try await client.executeWorkflow(
-            type: GreetingWorkflow.self,
-            options: .init(id: UUID().uuidString, taskQueue: queue),
-            input: "World",
-          )
+        group.addTask {
+          try await TemporalClient.withClient(at: opts) { client in
+            logger.info("Executing workflow")
+            return try await client.executeWorkflow(
+              type: GreetingWorkflow.self,
+              options: .init(id: UUID().uuidString, taskQueue: queue),
+              input: "World",
+            )
+          }
         }
 
-        print(result)  // "Hello, World!"
-
-        group.cancelAll()
-        try await group.waitForAll()
+        for try await result in group {
+          if let result {
+            print(result)  // "Hello, World!"
+            group.cancelAll()
+          }
+        }
       }
     }
   }
