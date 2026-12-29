@@ -65,7 +65,7 @@ struct WeatherMCP: AsyncParsableCommand {
           guard let state = params.arguments?["state"]?.stringValue else {
             throw MCPError.invalidParams("Missing or invalid 'state' argument")
           }
-          let content = try await getAlerts(client: client, state: state)
+          let content = try await getAlerts(client: client, taskQueue: queue, state: state)
           return .init(content: [.text(text: content, annotations: nil, _meta: nil)])
         case "forecast":
           guard let latitude = params.arguments?["latitude"]?.doubleValue,
@@ -75,6 +75,7 @@ struct WeatherMCP: AsyncParsableCommand {
           }
           let content = try await getForecast(
             client: client,
+            taskQueue: queue,
             latitude: latitude,
             longitude: longitude,
           )
@@ -101,11 +102,14 @@ struct WeatherMCP: AsyncParsableCommand {
 /// - Parameters:
 ///   - client: The temporal client
 ///   - state: Two-letter US state (e.g. CA, NY)
-private func getAlerts(client: TemporalClient, state: String) async throws -> String {
+private func getAlerts(client: TemporalClient, taskQueue: String, state: String) async throws -> String {
   // The business logic has been moved into the Temporal Workflow, the MCP tool kick off the Workflow
   return try await client.startWorkflow(
     type: GetAlers.self,
-    options: .init(id: "alerts-\(state.lowercased())", taskQueue: queue),
+    options: .init(
+      id: "alerts-\(state.lowercased())-\(UUID().uuidString)",
+      taskQueue: taskQueue,
+    ),
     input: state,
   ).result()
 }
@@ -118,13 +122,17 @@ private func getAlerts(client: TemporalClient, state: String) async throws -> St
 ///   - longitude: Logitude of the location
 private func getForecast(
   client: TemporalClient,
+  taskQueue: String,
   latitude: Double,
   longitude: Double,
 ) async throws -> String {
   // The business logic has been moved into the Temporal Workflow, the MCP tool kicks off the Workflow
   return try await client.startWorkflow(
     type: GetForecast.self,
-    options: .init(id: "forecast-\(latitude)-\(longitude)", taskQueue: queue),
+    options: .init(
+      id: "forecast-\(latitude)-\(longitude)-\(UUID().uuidString)",
+      taskQueue: taskQueue,
+    ),
     input: .init(latitude: latitude, longitude: longitude),
   ).result()
 }

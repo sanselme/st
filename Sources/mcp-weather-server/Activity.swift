@@ -19,7 +19,7 @@ struct WeatherActivities {
 
     let response = try await HTTPClient.shared.execute(
       request,
-      timeout: .seconds(30),
+      timeout: .seconds(5),
       logger: Logger.current,
     )
 
