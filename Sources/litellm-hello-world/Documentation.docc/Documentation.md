@@ -59,7 +59,7 @@ and prints `Result: …` when the Workflow completes. To pick a different model,
 `--gemini-model`:
 
 ```bash
-swift run litellm-hello-world worker --gemini-model gemini-3.5-flash-lite
+swift run litellm-hello-world worker --gemini-api-key "${GEMINI_API_KEY}" --gemini-model gemini-3.5-flash-lite
 ```
 
 > [!IMPORTANT]
